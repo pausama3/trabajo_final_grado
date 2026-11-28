@@ -20,7 +20,10 @@ class ErrorServidorException(mensaje: String) : Exception(mensaje)
  * El servidor guarda la sesión por conexión, así que no se debe abrir una nueva en cada petición.
  */
 object ClienteSocket {
-    private const val HOST = "10.0.2.2"   // en el emulador, 10.0.2.2 es el "localhost" del PC
+    /** Servidor por defecto: en el emulador, 10.0.2.2 es el "localhost" del PC. Se cambia desde el login. */
+    const val HOST_POR_DEFECTO = "10.0.2.2"
+    var host = HOST_POR_DEFECTO
+        private set
     private const val PUERTO = 8080
 
     private var socket: Socket? = null
@@ -45,6 +48,18 @@ object ClienteSocket {
         } catch (e: IOException) {
             cerrar()   // la conexión ya no es fiable
             throw e
+        }
+    }
+
+    /**
+     * Cambia la dirección del servidor. Si es distinta, cierra la conexión abierta
+     * para que la siguiente petición se conecte al nuevo servidor.
+     */
+    @Synchronized
+    fun cambiarServidor(nuevoHost: String) {
+        if (nuevoHost != host) {
+            cerrar()
+            host = nuevoHost
         }
     }
 
@@ -85,7 +100,7 @@ object ClienteSocket {
     private fun conectar() {
         if (socket?.isClosed == false) return   // ya conectados
         val nuevo = Socket()
-        nuevo.connect(InetSocketAddress(HOST, PUERTO), 3000)
+        nuevo.connect(InetSocketAddress(host, PUERTO), 3000)
         nuevo.soTimeout = 10000
         socket = nuevo
         // Primero la salida (y flush), después la entrada: si no, se bloquea

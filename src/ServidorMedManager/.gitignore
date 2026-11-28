@@ -1,1 +1,3 @@
 /target/
+# Configuración local con la contraseña real (la de ejemplo sí se sube)
+medmanager.properties

@@ -6,8 +6,9 @@
         <!-- 1. Datos físicos de conexión a tu MySQL -->
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/medmanager?serverTimezone=Europe/Madrid</property>
+<!-- Usuario y contraseña de ejemplo: los reales van en medmanager.properties, fuera del JAR -->
 <property name="hibernate.connection.username">medmanager_app</property>
-<property name="hibernate.connection.password">PON_AQUI_TU_CLAVE</property>
+<property name="hibernate.connection.password">CAMBIAR_EN_medmanager.properties</property>
 
         <!-- 2. Configuración del comportamiento de Hibernate -->
         <property name="hibernate.show_sql">false</property>

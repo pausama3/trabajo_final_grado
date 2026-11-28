@@ -32,7 +32,9 @@ public class ClienteSocket {
     }
 
     // ---- Configuración de la conexión ----
-    private static final String HOST = "localhost";
+    /** Servidor por defecto: el mismo ordenador. Se puede cambiar desde el login. */
+    public static final String HOST_POR_DEFECTO = "localhost";
+    private String host = HOST_POR_DEFECTO;
     private static final int PUERTO = 8080;
     private static final int TIMEOUT_CONEXION_MS = 3000;    // espera máxima para establecer la conexión
     private static final int TIMEOUT_RESPUESTA_MS = 10000;  // espera máxima para recibir una respuesta
@@ -98,7 +100,7 @@ public class ClienteSocket {
             return;   // ya estamos conectados
         }
         Socket nuevo = new Socket();
-        nuevo.connect(new InetSocketAddress(HOST, PUERTO), TIMEOUT_CONEXION_MS);
+        nuevo.connect(new InetSocketAddress(host, PUERTO), TIMEOUT_CONEXION_MS);
         nuevo.setSoTimeout(TIMEOUT_RESPUESTA_MS);
         socket = nuevo;
         // El orden importa: el ObjectInputStream se bloquea hasta leer la cabecera
@@ -106,6 +108,26 @@ public class ClienteSocket {
         out = new ObjectOutputStream(socket.getOutputStream());   // primero out...
         out.flush();
         in = new ObjectInputStream(socket.getInputStream());      // ...y después in
+    }
+
+    /**
+     * Cambia la dirección del servidor. Si es distinta de la actual, cierra la
+     * conexión abierta para que la siguiente petición se conecte al nuevo servidor.
+     *
+     * @param nuevoHost IP o nombre del equipo donde se ejecuta el servidor
+     */
+    public synchronized void setHost(String nuevoHost) {
+        if (!nuevoHost.equals(host)) {
+            cerrar();
+            host = nuevoHost;
+        }
+    }
+
+    /**
+     * @return la dirección del servidor que se está usando
+     */
+    public String getHost() {
+        return host;
     }
 
     /**

@@ -29,17 +29,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Controles de la pantalla (se buscan en el XML por su id)
+        val etServidor = findViewById<EditText>(R.id.etServidor)
         val etUsuario = findViewById<EditText>(R.id.etUsuario)
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnEntrar = findViewById<Button>(R.id.btnEntrar)
 
+        // La dirección del servidor se recuerda entre una vez y otra
+        val preferencias = getSharedPreferences(PREFERENCIAS, MODE_PRIVATE)
+        etServidor.setText(preferencias.getString(CLAVE_SERVIDOR, ClienteSocket.HOST_POR_DEFECTO))
+
         btnEntrar.setOnClickListener {
+            val servidor = etServidor.text.toString().trim()
             val usuario = etUsuario.text.toString().trim()   // convierte en String y quita espacios
             val password = etPassword.text.toString()
 
-            if (usuario.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Rellena usuario y contraseña", Toast.LENGTH_SHORT).show()
+            if (servidor.isEmpty() || usuario.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Rellena servidor, usuario y contraseña", Toast.LENGTH_SHORT).show()
             } else {
+                ClienteSocket.cambiarServidor(servidor)
                 btnEntrar.isEnabled = false   // evita pulsar dos veces mientras espera
 
                 // Corrutina ligada a la pantalla: si se cierra, lifecycleScope la cancela sola
@@ -52,6 +59,7 @@ class MainActivity : AppCompatActivity() {
                             ClienteSocket.cerrar()   // no es enfermero: se cierra la sesión
                             Toast.makeText(this@MainActivity, "Esta app es solo para enfermería", Toast.LENGTH_LONG).show()
                         } else {
+                            preferencias.edit().putString(CLAVE_SERVIDOR, servidor).apply()
                             Toast.makeText(this@MainActivity, "Bienvenido/a, ${trabajador.nombre}", Toast.LENGTH_SHORT).show()
                             // Pasa al buscador y cierra el login para que "atrás" no vuelva a él
                             startActivity(Intent(this@MainActivity, BuscadorActivity::class.java))
@@ -69,5 +77,10 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        private const val PREFERENCIAS = "medmanager"
+        private const val CLAVE_SERVIDOR = "servidor"
     }
 }
