@@ -28,7 +28,8 @@ import java.io.IOException
 
 /**
  * Pantalla 2 de la app de enfermería: búsqueda de pacientes por DNI, nombre o apellidos (CU-E02).
- * La red se usa con corrutinas: lifecycleScope las cancela solas si se cierra la pantalla.
+ * La red se usa con corrutinas: lifecycleScope las cancela solas si se cierra la pantalla
+ * (la petición ya enviada termina igualmente).
  */
 class BuscadorActivity : AppCompatActivity() {
 
@@ -112,7 +113,7 @@ class BuscadorActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                // La petición bloquea, así que va al hilo de E/S; al volver estamos otra vez en el principal
+                // La petición bloquea, así que va al hilo de E/S; al volver, sigue en el principal
                 val pacientes = withContext(Dispatchers.IO) { ClienteSocket.buscarPacientes(texto) }
                 mostrarResultados(ArrayList(pacientes), texto)
             } catch (e: ErrorServidorException) {

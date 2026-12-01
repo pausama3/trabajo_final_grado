@@ -4,7 +4,8 @@ import java.util.List;
 
 /**
  * Contrato genérico del patrón DAO (Data Access Object) con las operaciones
- * CRUD básicas que comparten todas las entidades.
+ * básicas de alta, modificación y consulta que comparten todos los DAO.
+ * No hay borrado: las bajas son lógicas.
  *
  * @param <T> tipo de entidad que gestiona el DAO
  */

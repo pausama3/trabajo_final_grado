@@ -4,6 +4,62 @@ Cada entrada explica qué ha cambiado, por qué y cómo se prueba. Las más reci
 
 ---
 
+## 01/12/2026 · Comentarios ajustados al código
+
+### Contexto
+
+El análisis de `src/ANALISIS_CODIGO.md` (apartado 7) encontró comentarios que no coincidían con el
+código. Con la memoria cerrada no se cambia el código: se ajustan solo los comentarios.
+
+### Cambios (solo comentarios)
+
+- Servidor: `Conversor`, `CitaDAO`, `TrabajadorDAO` (sin «carga perezosa»; `JOIN FETCH` ahorra
+  consultas; `autenticar` también devuelve `null` si falla la consulta), `IDAO`, `PacienteDAO` e
+  `HistorialMedicoDAO` («operaciones básicas» en vez de CRUD), `ManejadorCliente`, `Permisos`,
+  `Trabajador`, `Especialidad`, `hibernate.cfg.xml`, `pom.xml`, `ClientePermisos` y
+  `ClienteConcurrencia` (ahora citan los anexos VI.4 y VI.5).
+- Común, en los tres proyectos: `CitaDTO` y `TrabajadorDTO`.
+- Escritorio: `DashboardRecepcion` (Javadoc de `etiqueta` en su sitio y dos Javadoc unidos),
+  `DialogoPaciente` y `ClienteSocket`.
+- Android: `FichaActivity`, `MainActivity` (fuera `// NUEVO`), `BuscadorActivity` y `colors.xml`.
+- Todos los comentarios en tercera persona (antes había «Comprobamos», «Usamos», «estamos»…):
+  `ServidorMedManager`, `TrabajadorDAO`, `Paciente`, `hibernate.cfg.xml`,
+  `medmanager.properties.ejemplo`, `ClienteSocket` y `DashboardMedico` (escritorio),
+  `MainActivity`, `BuscadorActivity` y `AndroidManifest.xml`.
+- `src/ANALISIS_CODIGO.md`: indicado en el apartado 7 que ya están ajustados.
+
+### Comprobaciones realizadas
+
+- Quitados los comentarios antes y después, el código es idéntico (sin contar espacios).
+- Las copias de `CitaDTO` y `TrabajadorDTO` siguen siendo iguales en los tres proyectos.
+- No se ha compilado: los comentarios no pasan al programa, así que los ejecutables ya generados siguen valiendo.
+
+### Pendiente relacionado
+
+- Revisar si alguna captura de código de la memoria muestra uno de estos comentarios.
+
+---
+
+## 01/12/2026 · Análisis del código de las tres aplicaciones
+
+### Cambios
+
+- `src/ANALISIS_CODIGO.md` (nuevo): qué hace cada clase y cada función de `ServidorMedManager`,
+  `EscritorioMedManager` y `EnfermeriaMedManager`, puntos débiles encontrados y comparación con los
+  comentarios del código. El análisis se ha hecho sobre una copia sin comentarios.
+- En este paso no se ha modificado código ni comentarios.
+
+### Comprobaciones realizadas
+
+- Comparado el análisis con los comentarios: coinciden salvo las diferencias del apartado 7.
+- No se han ejecutado las aplicaciones ni las pruebas: es una lectura del código.
+
+### Pendiente relacionado
+
+- Comentarios del apartado 7: ajustados (entrada de arriba). Los puntos del apartado 6 no se tocan: memoria cerrada.
+
+---
+
 ## 27/11/2026 · Pruebas de base de datos: `Test.sql` y memoria §8.1 coherentes
 
 ### Cambios

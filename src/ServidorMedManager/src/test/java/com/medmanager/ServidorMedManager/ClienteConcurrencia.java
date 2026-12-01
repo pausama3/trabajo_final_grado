@@ -22,7 +22,7 @@ import com.medmanager.comun.PaqueteRed;
 import com.medmanager.comun.TrabajadorDTO;
 
 /**
- * Pruebas de concurrencia (apartado 8.2.5 de la memoria).
+ * Pruebas de concurrencia (anexo VI.5 de la memoria).
  * <p>
  * Lanza varios clientes en hilos distintos que envían sus peticiones a la vez
  * (una barrera los suelta todos en el mismo instante) para comprobar que el
@@ -30,7 +30,7 @@ import com.medmanager.comun.TrabajadorDTO;
  * cumplen aunque dos recepcionistas reserven la misma franja al mismo tiempo.
  * <p>
  * Necesita el servidor arrancado: Run As > Java Application. Las citas que crea
- * se cancelan al final, así que la franja vuelve a quedar libre.
+ * se cancelan al final (si nada falla antes), así que la franja vuelve a quedar libre.
  */
 public class ClienteConcurrencia {
 

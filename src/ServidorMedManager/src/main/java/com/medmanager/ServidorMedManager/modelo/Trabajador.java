@@ -6,8 +6,8 @@ import jakarta.persistence.*;
  * Entidad JPA que representa a un trabajador de la clínica (tabla {@code trabajador}).
  * <p>
  * Contiene las credenciales de acceso (usuario y hash de la contraseña) y el rol,
- * que determina los permisos en el servidor. Estos datos nunca salen al cliente:
- * se envía un {@code TrabajadorDTO} con la información pública.
+ * que determina los permisos en el servidor. Las credenciales nunca salen al cliente:
+ * se envía un {@code TrabajadorDTO} con la información pública, que incluye el rol.
  */
 @Entity // indica que es una entidad de la BD
 @Table(name = "trabajador") // el nombre de la tabla en la BD
@@ -73,7 +73,7 @@ public class Trabajador {
 	public String getNombre() { return nombre; }
 	public String getApellidos() { return apellidos; }
 	public String getTelefono() { return telefono; }
-	public Rol getRol() { return rol; } // Cambiado de String a Rol
+	public Rol getRol() { return rol; }
 	public String getUsuario() { return usuario; }
 	public String getPassword_hash() { return password_hash; }
 	public Especialidad getEspecialidad() { return especialidad; }
@@ -83,7 +83,7 @@ public class Trabajador {
 	public void setNombre(String nombre) { this.nombre = nombre; }
 	public void setApellidos(String apellidos) { this.apellidos = apellidos; }
 	public void setTelefono(String telefono) { this.telefono = telefono; }
-	public void setRol(Rol rol) { this.rol = rol; } // Cambiado de String a Rol
+	public void setRol(Rol rol) { this.rol = rol; }
 	public void setUsuario(String usuario) { this.usuario = usuario; }
 	public void setPassword_hash(String password_hash) { this.password_hash = password_hash; }
 	public void setEspecialidad(Especialidad especialidad) { this.especialidad = especialidad; }

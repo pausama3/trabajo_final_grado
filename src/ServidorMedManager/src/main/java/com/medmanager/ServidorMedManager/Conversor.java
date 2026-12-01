@@ -12,9 +12,8 @@ import com.medmanager.comun.TrabajadorDTO;
 /**
  * Pasa de entidades de Hibernate a DTO. Aquí se decide qué campos salen del servidor.
  * <p>
- * Las entidades nunca se envían directamente al cliente: así se evitan problemas
- * de carga perezosa fuera de la sesión de Hibernate y se aplica en un único
- * punto la regla de confidencialidad RN3.
+ * Las entidades nunca se envían directamente al cliente: así no salen datos de más
+ * y se aplica en un único punto la regla de confidencialidad RN3.
  */
 public final class Conversor {
     private Conversor() { }   // clase de utilidades: no se instancia

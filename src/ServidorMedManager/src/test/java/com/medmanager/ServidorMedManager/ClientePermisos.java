@@ -14,7 +14,7 @@ import com.medmanager.comun.PacienteDTO;
 import com.medmanager.comun.PaqueteRed;
 
 /**
- * Pruebas de permisos y seguridad (apartado 8.2.4 de la memoria).
+ * Pruebas de permisos y seguridad (anexo VI.4 de la memoria).
  * <p>
  * Hace de cliente "malicioso": se salta las aplicaciones y envía los paquetes
  * directamente al puerto del servidor, para comprobar que es el servidor el que

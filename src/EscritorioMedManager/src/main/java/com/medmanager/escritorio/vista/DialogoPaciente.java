@@ -31,7 +31,7 @@ import com.medmanager.escritorio.Validaciones;
 public class DialogoPaciente extends JDialog {
     private static final long serialVersionUID = 1L;
 
-    /** Formato de fecha que se muestra y se acepta en el formulario. */
+    /** Formato con el que se muestra la fecha; la que escribe el usuario la lee Validaciones.leerFecha(). */
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     // ---- Campos del formulario ----

@@ -17,7 +17,8 @@ import com.medmanager.comun.TrabajadorDTO;
  * Encapsula el socket TCP y los flujos de objetos serializados. Todas las
  * peticiones pasan por {@link #pedir(PaqueteRed)}, que está sincronizado para
  * que nunca se mezclen dos peticiones/respuestas sobre el mismo flujo.
- * La conexión se abre de forma perezosa y se reabre automáticamente si se pierde.
+ * La conexión se abre de forma perezosa y se reabre automáticamente si se pierde,
+ * pero la sesión no se recupera: hay que volver a iniciarla.
  */
 public class ClienteSocket {
 
@@ -97,7 +98,7 @@ public class ClienteSocket {
      */
     public synchronized void conectar() throws IOException {
         if (socket != null && !socket.isClosed()) {
-            return;   // ya estamos conectados
+            return;   // ya está conectado
         }
         Socket nuevo = new Socket();
         nuevo.connect(new InetSocketAddress(host, PUERTO), TIMEOUT_CONEXION_MS);

@@ -10,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.medmanager.enfermeriamedmanager.red.ClienteSocket            // NUEVO
-import com.medmanager.enfermeriamedmanager.red.ErrorServidorException   // NUEVO
+import com.medmanager.enfermeriamedmanager.red.ClienteSocket
+import com.medmanager.enfermeriamedmanager.red.ErrorServidorException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -49,10 +49,10 @@ class MainActivity : AppCompatActivity() {
                 ClienteSocket.cambiarServidor(servidor)
                 btnEntrar.isEnabled = false   // evita pulsar dos veces mientras espera
 
-                // Corrutina ligada a la pantalla: si se cierra, lifecycleScope la cancela sola
+                // Corrutina ligada a la pantalla: si se cierra, lifecycleScope la cancela sola (la petición ya enviada termina igualmente)
                 lifecycleScope.launch {
                     try {
-                        // La petición bloquea, así que va al hilo de E/S; al volver estamos otra vez en el principal
+                        // La petición bloquea, así que va al hilo de E/S; al volver, sigue en el principal
                         val trabajador = withContext(Dispatchers.IO) { ClienteSocket.login(usuario, password) }
 
                         if (trabajador.rol != "ENFERMERO") {

@@ -197,8 +197,9 @@ public class DashboardRecepcion extends DashboardBase {
         }
     }
 
-    /** La cita elegida en la agenda, o null (con aviso) si no hay ninguna o no está PENDIENTE. */
     /**
+     * La cita elegida en la agenda, o null (con aviso) si no hay ninguna o no está PENDIENTE.
+     *
      * @param accion verbo que se usa en el aviso ("cancelar", "reprogramar")
      */
     private CitaDTO citaPendienteSeleccionada(String accion) {
@@ -379,7 +380,7 @@ public class DashboardRecepcion extends DashboardBase {
 
     /**
      * Da de baja, tras pedir confirmación, al paciente seleccionado. El servidor
-     * conserva su historial y cancela sus citas pendientes.
+     * conserva su historial y cancela sus citas pendientes de hoy en adelante.
      */
     private void bajaPaciente() {
         PacienteDTO p = pacienteSeleccionado();
@@ -592,8 +593,8 @@ public class DashboardRecepcion extends DashboardBase {
     }
 
     /**
-     * Valida el formulario y envía la nueva cita al servidor, que vuelve a comprobar
-     * que la franja sigue libre antes de guardarla.
+     * Valida el formulario y envía la nueva cita al servidor. Si la franja ya no está
+     * libre, MySQL la rechaza (UNIQUE) y el servidor devuelve el aviso.
      */
     private void registrarCita() {
         PacienteDTO paciente = (PacienteDTO) cmbPaciente.getSelectedItem();
@@ -640,7 +641,6 @@ public class DashboardRecepcion extends DashboardBase {
         });
     }
 
-    /** Etiqueta en negrita con el estilo común de los formularios. */
     /** Pasa el texto a minúsculas y le quita las tildes, para que "jose" encuentre a "José". */
     private static String normalizar(String texto) {
         if (texto == null) return "";
@@ -650,6 +650,7 @@ public class DashboardRecepcion extends DashboardBase {
                 .trim();
     }
 
+    /** Etiqueta en negrita con el estilo común de los formularios. */
     private static JLabel etiqueta(String texto) {
         JLabel l = new JLabel(texto);
         l.setFont(Estilo.FUENTE_NEGRITA);

@@ -12,7 +12,7 @@ import com.medmanager.ServidorMedManager.util.HibernateUtil;
 
 /**
  * Acceso a datos del historial médico: búsqueda de informes, registro de
- * consultas y CRUD básico.
+ * consultas y operaciones básicas de IDAO.
  */
 public class HistorialMedicoDAO implements IDAO<Historial_Medico> {
 
@@ -73,7 +73,7 @@ public class HistorialMedicoDAO implements IDAO<Historial_Medico> {
         }
     }
 
-    // ---- Operaciones CRUD de IDAO ----
+    // ---- Operaciones básicas de IDAO ----
 
     /** Inserta un informe tal cual, sin las validaciones de {@link #registrarConsulta}. */
     @Override

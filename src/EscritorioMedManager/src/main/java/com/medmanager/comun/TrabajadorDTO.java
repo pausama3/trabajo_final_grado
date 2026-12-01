@@ -16,10 +16,10 @@ public class TrabajadorDTO implements Serializable {
     private final String nombre;
     private final String apellidos;
     private final String rol;            // determina qué panel y qué permisos tiene
-    private final String especialidad;   // solo médicos; null para el resto
+    private final String especialidad;   // solo al listar médicos; null en el login
 
     /**
-     * Construye un trabajador sin especialidad (personal no médico).
+     * Construye un trabajador sin especialidad (se usa en el login, con todos los roles).
      *
      * @param id        identificador del trabajador
      * @param nombre    nombre de pila
@@ -37,7 +37,7 @@ public class TrabajadorDTO implements Serializable {
      * @param nombre       nombre de pila
      * @param apellidos    apellidos
      * @param rol          rol dentro de la clínica
-     * @param especialidad especialidad médica (null si no es médico)
+     * @param especialidad especialidad médica (null si no es médico o no se necesita)
      */
     public TrabajadorDTO(int id, String nombre, String apellidos, String rol, String especialidad) {
         this.id = id;

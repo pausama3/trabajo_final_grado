@@ -106,7 +106,7 @@ class FichaActivity : AppCompatActivity() {
             val rojo = ContextCompat.getColor(this, R.color.alerta)
             card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.alerta_fondo))
             card.strokeColor = rojo
-            card.strokeWidth = resources.displayMetrics.density.toInt() * 2   // 2dp
+            card.strokeWidth = resources.displayMetrics.density.toInt() * 2   // unos 2dp (la densidad se trunca a entero)
             tvTitulo.setTextColor(rojo)
             tvAlergias.setTextColor(rojo)
             tvAlergias.text = alergias

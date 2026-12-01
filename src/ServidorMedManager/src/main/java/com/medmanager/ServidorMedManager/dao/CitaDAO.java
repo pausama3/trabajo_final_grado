@@ -14,9 +14,10 @@ import com.medmanager.ServidorMedManager.util.HibernateUtil;
 
 /**
  * Acceso a datos de las citas: agendas por día, creación, cancelación,
- * reprogramación y CRUD básico.
+ * reprogramación y operaciones básicas de IDAO.
  * <p>
- * Las validaciones de negocio se hacen aquí dentro de la transacción; las de
+ * Las validaciones que dependen de los datos guardados se hacen aquí, dentro de la
+ * transacción (las de la fecha y hora, en {@code ManejadorCliente}); las de
  * concurrencia (huecos ocupados) las garantiza MySQL con restricciones UNIQUE.
  */
 public class CitaDAO implements IDAO<Cita> {
@@ -24,7 +25,7 @@ public class CitaDAO implements IDAO<Cita> {
     /** Citas de un médico en un día concreto, ordenadas por hora (incluye las canceladas). */
     public List<Cita> agendaDeMedico(int idTrabajador, LocalDate dia) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            // Intervalo [00:00 del día, 00:00 del día siguiente); JOIN FETCH evita cargas perezosas fuera de sesión
+            // Intervalo [00:00 del día, 00:00 del día siguiente); JOIN FETCH trae los pacientes en la misma consulta
             return session.createQuery(
                     "FROM Cita c JOIN FETCH c.paciente "
                     + "WHERE c.trabajador.id = :med AND c.fecha_hora >= :ini AND c.fecha_hora < :fin "
@@ -185,7 +186,7 @@ public class CitaDAO implements IDAO<Cita> {
         }
     }
 
-    // ---- Operaciones CRUD de IDAO ----
+    // ---- Operaciones básicas de IDAO ----
 
     /** Inserta una cita tal cual, sin las validaciones de {@link #crear}. */
     @Override

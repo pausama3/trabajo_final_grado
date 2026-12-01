@@ -18,7 +18,7 @@ import com.medmanager.comun.Acciones;
 public final class Permisos {
     private Permisos() { }   // clase de utilidades: no se instancia
 
-    // acción -> roles que pueden ejecutarla (iremos añadiendo una fila por acción nueva)
+    // acción -> roles que pueden ejecutarla (LOGIN no está: no necesita sesión)
     private static final Map<String, Set<Rol>> PERMITIDOS = new HashMap<>();
     static {
         // Común a todos los roles (el Conversor oculta las alergias a recepción, RN3)

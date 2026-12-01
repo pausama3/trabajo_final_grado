@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 
 /**
  * Entidad JPA que representa una especialidad médica (tabla {@code especialidad}),
- * por ejemplo Medicina General o Pediatría. Cada médico puede tener una.
+ * por ejemplo Medicina General o Pediatría. Cada médico tiene una (lo exige la BD).
  */
 @Entity //  indica que es una entidad de la BD
 @Table(name = "especialidad")// el nombre de la tabla en la BD

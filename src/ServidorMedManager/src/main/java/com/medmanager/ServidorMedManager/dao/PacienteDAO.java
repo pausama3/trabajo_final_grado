@@ -10,7 +10,7 @@ import com.medmanager.ServidorMedManager.modelo.Paciente;
 import com.medmanager.ServidorMedManager.util.HibernateUtil;
 
 /**
- * Acceso a datos de los pacientes: búsqueda, modificación, baja lógica y CRUD básico.
+ * Acceso a datos de los pacientes: búsqueda, modificación, baja lógica y operaciones básicas de IDAO.
  * <p>
  * Las operaciones de escritura se ejecutan en una transacción; si algo falla se
  * deshace y la excepción se propaga para que {@code ManejadorCliente} informe al cliente.
@@ -92,7 +92,7 @@ public class PacienteDAO implements IDAO<Paciente> {
         }
     }
 
-    // ---- Operaciones CRUD de IDAO ----
+    // ---- Operaciones básicas de IDAO ----
 
     /** Inserta un paciente nuevo. */
     @Override

@@ -26,7 +26,7 @@ public class ServidorMedManager {
     public static void main(String[] args) {
         System.out.println("Iniciando Servidor MedManager...");
 
-        // Comprobamos la conexión a la base de datos de forma segura
+        // Comprueba la conexión a la base de datos de forma segura
         try {
             HibernateUtil.getSessionFactory();   // fuerza la creación de la SessionFactory
             System.out.println("✅ ¡Conexión a la base de datos MySQL establecida con éxito!");
@@ -34,10 +34,10 @@ public class ServidorMedManager {
         } catch (ExceptionInInitializerError e) {
             System.err.println("❌ ERROR CRÍTICO: No se pudo conectar a la base de datos MySQL.");
             System.err.println("Comprueba que MySQL está encendido y que el usuario/contraseña son correctos.");
-            return; // Detenemos la ejecución aquí, ya que sin base de datos el servidor no puede funcionar
+            return; // Termina aquí, ya que sin base de datos el servidor no puede funcionar
         }
 
-        // Si la conexión tuvo éxito, abrimos el puerto para escuchar a los clientes
+        // Si la conexión tuvo éxito, abre el puerto para escuchar a los clientes
         try (ServerSocket serverSocket = new ServerSocket(PUERTO)) {
             System.out.println("Servidor escuchando en el puerto " + PUERTO);
 

@@ -55,7 +55,7 @@ public class DashboardMedico extends DashboardBase {
     private final PanelBase pacientes;
     private final PanelBase informes;
 
-    // Las citas que se ven en la agenda, en el mismo orden que las filas (así sabemos el id de cada fila)
+    // Las citas que se ven en la agenda, en el mismo orden que las filas (así se sabe el id de cada fila)
     private List<CitaDTO> citasAgenda = new ArrayList<>();
     private final SelectorDia selectorDia;
 

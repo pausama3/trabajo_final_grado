@@ -30,7 +30,7 @@ public class CitaDTO implements Serializable {
      * @param id                      identificador de la cita (0 si es nueva)
      * @param idPaciente              identificador del paciente
      * @param nombrePaciente          nombre completo del paciente
-     * @param alergiasPaciente        alergias del paciente (solo visibles para el médico)
+     * @param alergiasPaciente        alergias del paciente (solo para médico y enfermería)
      * @param idTrabajador            identificador del médico asignado
      * @param nombreMedico            nombre completo del médico
      * @param fechaHora               fecha y hora de la cita

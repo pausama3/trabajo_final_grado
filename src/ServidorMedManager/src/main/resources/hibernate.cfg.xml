@@ -3,7 +3,7 @@
         "https://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
     <session-factory>
-        <!-- 1. Datos físicos de conexión a tu MySQL -->
+        <!-- 1. Datos de conexión a MySQL -->
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/medmanager?serverTimezone=Europe/Madrid</property>
 <!-- Usuario y contraseña de ejemplo: los reales van en medmanager.properties, fuera del JAR -->
@@ -15,7 +15,7 @@
         <property name="hibernate.format_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">validate</property>
         
-<!-- 3. Enlazamos las 5 clases Entidad con su nueva ruta .modelo -->
+<!-- 3. Las 5 clases entidad, en el paquete modelo -->
      <mapping class="com.medmanager.ServidorMedManager.modelo.Especialidad"/>
      <mapping class="com.medmanager.ServidorMedManager.modelo.Paciente"/>
      <mapping class="com.medmanager.ServidorMedManager.modelo.Trabajador"/>

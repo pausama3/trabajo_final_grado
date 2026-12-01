@@ -63,7 +63,7 @@ public class ManejadorCliente implements Runnable {
             ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
             ObjectInputStream in = new ObjectInputStream(socket.getInputStream())
         ) {
-            out.flush();   // envía la cabecera para que el cliente pueda abrir su ObjectInputStream
+            out.flush();   // la cabecera ya la ha escrito el constructor; asegura que no queda nada pendiente
 
             while (true) {   // una conexión, muchas peticiones
                 Object recibido = in.readObject();   // bloquea hasta la siguiente petición
@@ -141,7 +141,7 @@ public class ManejadorCliente implements Runnable {
                             responder(out, Acciones.ERROR, "Acción desconocida: " + accion);
                     }
                 } catch (IllegalArgumentException | IllegalStateException e) {
-                    // Errores de negocio: el mensaje ya está pensado para el usuario
+                    // Errores de las validaciones y de los DAO: se envía su propio mensaje
                     responder(out, Acciones.ERROR, e.getMessage());
                 } catch (RuntimeException e) {
                     // Error de BD u otro inesperado: se avisa al cliente y la conexión sigue viva

@@ -1,7 +1,7 @@
 package com.medmanager.ServidorMedManager.modelo;
 
 import jakarta.persistence.*;
-import java.time.LocalDate; // Importamos LocalDate para fechas sin hora
+import java.time.LocalDate; // LocalDate guarda fechas sin hora
 
 /**
  * Entidad JPA que representa a un paciente de la clínica (tabla {@code paciente}).
@@ -37,7 +37,7 @@ public class Paciente {
 	private String direccion;
 	
 	@Column(name = "fecha_nacimiento", nullable = true)
-	private LocalDate fecha_nacimiento; // Usamos LocalDate
+	private LocalDate fecha_nacimiento; // solo la fecha, sin hora
 	
 	@Column(name = "alergias", nullable = true, length = 255)
 	private String alergias;   // dato clínico: solo visible para personal sanitario (RN3)
