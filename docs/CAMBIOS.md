@@ -4,6 +4,29 @@ Cada entrada explica qué ha cambiado, por qué y cómo se prueba. Las más reci
 
 ---
 
+## 01/12/2026 · Propuesta de presentación y guion del vídeo de defensa
+
+### Cambios
+
+- `presentation/MedManager - Presentación defensa (propuesta).pptx` (nuevo): 24 diapositivas sobre
+  la plantilla del centro, con texto de 24 puntos o más, imágenes de la memoria y notas con tiempos.
+- `presentation/MedManager - Guion vídeo defensa (propuesta).docx` (nuevo): guion de unos 20 minutos,
+  demostración de nueve pasos, preparación y preguntas posibles.
+- La plantilla original no se ha modificado.
+
+### Comprobaciones realizadas
+
+- Exportadas y revisadas las 24 diapositivas en PowerPoint: sin textos cortados.
+- La demostración no se ha ejecutado: los mensajes y pasos salen del código.
+
+### Pendiente relacionado
+
+- Adaptar los textos con palabras propias y ensayar con cronómetro.
+- Memoria §5.4: dice «grabé y edité el vídeo» y la normativa exige una toma sin cortes ni ediciones.
+- Comprobar que el 06/12 (memoria y diapositiva 9) coincide con la fecha real de cierre.
+
+---
+
 ## 01/12/2026 · Comentarios ajustados al código
 
 ### Contexto
