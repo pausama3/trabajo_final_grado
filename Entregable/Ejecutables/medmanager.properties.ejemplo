@@ -1,0 +1,16 @@
+# =========================================================
+#  Configuración del servidor MedManager
+# =========================================================
+# 1. Se copia este archivo junto a MedManagerServidor.jar con el nombre
+#    medmanager.properties
+# 2. Se cambian los valores por los de la instalación de MySQL.
+# Si el archivo no existe, el servidor usa los valores de hibernate.cfg.xml.
+
+# Dirección de la base de datos (se cambia localhost por la IP si MySQL está en otro equipo)
+bd.url=jdbc:mysql://localhost:3306/medmanager?serverTimezone=Europe/Madrid
+
+# Usuario con permisos mínimos creado con CrearUser.sql
+bd.usuario=medmanager_app
+
+# Contraseña de ese usuario en MySQL
+bd.password=CAMBIAR_POR_LA_CONTRASEÑA
