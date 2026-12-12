@@ -1,0 +1,8 @@
+Tu entrega se realizó correctamente. successful!
+Curso: 6057_92-B, Proyecto intermodular de desarrollo de aplicaciones multiplataforma (N)
+Evaluación: Entrega final primera convocatoria (P)
+
+Fecha de entrega: 9/12/26 22:44 (CET)
+Tamaño de entrega: undefined
+Remitente: Pau Sangenis Malo
+Número de confirmación: 18fa323b176b49af9ca55ff9711af90e
